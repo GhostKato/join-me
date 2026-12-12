@@ -15,15 +15,7 @@ const isAll = computed(() => route.path === "/" && !route.query.favorites);
     class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
     <div
       class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-      <NuxtLink to="/" class="flex items-center gap-2.5 group">
-        <div class="flex items-center">
-          <span class="w-5 h-5 rounded-full bg-indigo-600/90" />
-          <span class="w-5 h-5 rounded-full bg-rose-500/90 -ml-2" />
-        </div>
-        <span class="text-xl font-extrabold text-slate-900">
-          Join<span class="text-indigo-600">Me</span>
-        </span>
-      </NuxtLink>
+      <Logo />
 
       <div class="flex items-center gap-1.5 sm:gap-2">
         <NuxtLink
