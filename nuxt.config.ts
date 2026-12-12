@@ -5,7 +5,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: "JoinMe — Найди компанию и друзей в своем городе",
+      title: "Join Me — Найди компанию и друзей в своем городе",
       meta: [
         {
           name: "description",

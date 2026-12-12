@@ -29,10 +29,10 @@ export default defineEventHandler(async (event) => {
   await sendMail({
     to: secret.email,
     replyTo: senderEmail,
-    subject: `Новый отклик на объявление «${ad.title}» — JoinMe`,
+    subject: `Новый отклик на объявление «${ad.title}» — Join Me`,
     html: `
       <div style="font-family: sans-serif; line-height: 1.5; color: #1e293b;">
-        <h3>Новый отклик на JoinMe!</h3>
+        <h3>Новый отклик на Join Me!</h3>
         <p>Кто-то откликнулся на твоё объявление <b>«${ad.title}»</b>:</p>
         <blockquote style="background: #f8fafc; border-left: 4px solid #4f46e5; padding: 12px 16px; margin: 16px 0;">
           ${text.replace(/\n/g, "<br>")}

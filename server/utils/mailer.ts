@@ -17,7 +17,7 @@ export const sendMail = async (options: {
   });
 
   await transporter.sendMail({
-    from: `"JoinMe" <${config.gmailUser}>`,
+    from: `"Join Me" <${config.gmailUser}>`,
     to: options.to,
     replyTo: options.replyTo,
     subject: options.subject,
