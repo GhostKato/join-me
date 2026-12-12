@@ -43,11 +43,11 @@ export default defineEventHandler(async (event) => {
 
   await sendMail({
     to: email,
-    subject: `Объявление «${title}» опубликовано на JoinMe`,
+    subject: `Объявление «${title}» опубликовано на Join Me`,
     html: `
       <div style="font-family: sans-serif; line-height: 1.5; color: #1e293b;">
         <h2>Привет, ${name}!</h2>
-        <p>Твоё объявление <b>«${title}»</b> успешно опубликовано на JoinMe.</p>
+        <p>Твоё объявление <b>«${title}»</b> успешно опубликовано на Join Me.</p>
         <p>Все отклики от людей будут приходить на эту почту.</p>
         <p style="margin-top: 20px;">
           Если найдёшь компанию и захочешь удалить объявление, просто перейди по ссылке:<br>
