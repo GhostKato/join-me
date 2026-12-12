@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Send, CheckCircle2, Mail } from "lucide-vue-next";
 
-defineProps<{
+const props = defineProps<{
   adId: string;
   authorName: string;
 }>();
@@ -25,9 +25,22 @@ const sendReply = async () => {
   }
 
   loading.value = true;
-  await new Promise((r) => setTimeout(r, 500));
-  loading.value = false;
-  sent.value = true;
+  try {
+    await $fetch("/api/reply", {
+      method: "POST",
+      body: {
+        adId: props.adId,
+        email: email.value,
+        text: text.value,
+      },
+    });
+    sent.value = true;
+  } catch (e: any) {
+    error.value =
+      e?.data?.statusMessage || "Не удалось отправить письмо. Попробуй позже.";
+  } finally {
+    loading.value = false;
+  }
 };
 </script>
 

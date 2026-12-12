@@ -1,7 +1,11 @@
 <script setup lang="ts">
 const route = useRoute();
-const { ads } = useMockAds();
+const { ads, loading, fetchAds } = useAds();
 const { favoriteIds } = useFavorites();
+
+onMounted(() => {
+  if (!ads.value.length) fetchAds();
+});
 
 const search = ref("");
 const city = ref("");
@@ -62,8 +66,12 @@ const resetFilters = () => {
       :cities="cities"
       @reset="resetFilters" />
 
+    <div v-if="loading" class="text-center py-12 text-sm text-slate-500">
+      Загружаем объявления...
+    </div>
+
     <div
-      v-if="filteredAds.length > 0"
+      v-else-if="filteredAds.length > 0"
       class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <AdCard v-for="ad in filteredAds" :key="ad.id" :ad="ad" />
     </div>
@@ -71,9 +79,9 @@ const resetFilters = () => {
     <div
       v-else
       class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
-      <p class="font-semibold text-slate-800">Ничего не нашлось</p>
+      <p class="font-semibold text-slate-800">Пока пусто</p>
       <p class="text-sm text-slate-500">
-        Попробуй поменять фильтры или добавь своё объявление.
+        Попробуй поменять фильтры или размести первое объявление!
       </p>
     </div>
   </div>
