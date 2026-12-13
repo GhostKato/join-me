@@ -8,6 +8,7 @@ const props = defineProps<{
 
 const email = ref("");
 const text = ref("");
+const sendCopy = ref(true);
 const loading = ref(false);
 const sent = ref(false);
 const error = ref("");
@@ -32,12 +33,15 @@ const sendReply = async () => {
         adId: props.adId,
         email: email.value,
         text: text.value,
+        sendCopy: sendCopy.value,
       },
     });
     sent.value = true;
-  } catch (e: any) {
+  } catch (e: unknown) {
+    const err = e as { data?: { statusMessage?: string } };
     error.value =
-      e?.data?.statusMessage || "Не удалось отправить письмо. Попробуй позже.";
+      err?.data?.statusMessage ||
+      "Не удалось отправить письмо. Попробуй позже.";
   } finally {
     loading.value = false;
   }
@@ -59,16 +63,16 @@ const sendReply = async () => {
       </p>
       <button
         type="button"
+        class="text-xs font-semibold text-indigo-600 hover:underline"
         @click="
           sent = false;
           text = '';
-        "
-        class="text-xs font-semibold text-indigo-600 hover:underline">
+        ">
         Написать ещё
       </button>
     </div>
 
-    <form v-else @submit.prevent="sendReply" class="space-y-4">
+    <form v-else class="space-y-4" @submit.prevent="sendReply">
       <div>
         <h3 class="text-lg font-bold text-slate-900">
           Написать {{ authorName }}
@@ -90,7 +94,7 @@ const sendReply = async () => {
             type="email"
             required
             placeholder="you@example.com"
-            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-indigo-500 outline-none" />
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-indigo-500 outline-none" >
         </div>
       </div>
 
@@ -105,6 +109,16 @@ const sendReply = async () => {
           placeholder="Привет! Тоже хочу погулять, давай на выходных..."
           class="w-full px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:border-indigo-500 outline-none resize-none" />
       </div>
+
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          v-model="sendCopy"
+          type="checkbox"
+          class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" >
+        <span class="text-xs text-slate-600">
+          Отправить мне копию этого письма на почту
+        </span>
+      </label>
 
       <p v-if="error" class="text-xs text-rose-600">{{ error }}</p>
 

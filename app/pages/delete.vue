@@ -22,9 +22,10 @@ const confirmDelete = async () => {
     });
     deleted.value = true;
     await fetchAds();
-  } catch (e: any) {
+  } catch (e: unknown) {
+    const err = e as { data?: { statusMessage?: string } };
     error.value =
-      e?.data?.statusMessage || "Ссылка устарела или объявление уже удалено";
+      err?.data?.statusMessage || "Ссылка устарела или объявление уже удалено";
   } finally {
     loading.value = false;
   }
@@ -81,8 +82,8 @@ const confirmDelete = async () => {
         <button
           type="button"
           :disabled="loading"
-          @click="confirmDelete"
-          class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-60 transition">
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 disabled:opacity-60 transition"
+          @click="confirmDelete">
           {{ loading ? "Удаляем..." : "Да, удалить" }}
         </button>
       </div>

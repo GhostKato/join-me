@@ -9,6 +9,7 @@ onMounted(() => {
 
 const search = ref("");
 const city = ref("");
+const gender = ref("");
 const category = ref("Все");
 
 const isFavoritesPage = computed(() => route.query.favorites === "1");
@@ -23,6 +24,7 @@ const filteredAds = computed(() => {
     if (isFavoritesPage.value && !favoriteIds.value.includes(ad.id))
       return false;
     if (city.value && ad.city !== city.value) return false;
+    if (gender.value && ad.gender !== gender.value) return false;
     if (category.value !== "Все" && ad.category !== category.value)
       return false;
 
@@ -40,6 +42,7 @@ const filteredAds = computed(() => {
 const resetFilters = () => {
   search.value = "";
   city.value = "";
+  gender.value = "";
   category.value = "Все";
 };
 </script>
@@ -62,6 +65,7 @@ const resetFilters = () => {
     <FilterBar
       v-model:search="search"
       v-model:city="city"
+      v-model:gender="gender"
       v-model:category="category"
       :cities="cities"
       @reset="resetFilters" />

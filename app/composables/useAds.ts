@@ -13,6 +13,20 @@ import "dayjs/locale/ru";
 dayjs.extend(relativeTime);
 dayjs.locale("ru");
 
+export interface AdItem {
+  id: string;
+  name: string;
+  age: number;
+  gender: string;
+  lookingFor: string;
+  city: string;
+  category: string;
+  title: string;
+  description: string;
+  views: number;
+  createdAt: string;
+}
+
 export const AD_CATEGORIES = [
   "Прогулки",
   "Кофе и поболтать",
@@ -22,8 +36,20 @@ export const AD_CATEGORIES = [
   "Просто общение",
 ];
 
+export const GENDER_LABELS: Record<string, string> = {
+  male: "Парень",
+  female: "Девушка",
+};
+
+export const LOOKING_FOR_LABELS: Record<string, string> = {
+  any: "Ищет компанию",
+  male: "Ищет парня",
+  female: "Ищет девушку",
+  group: "Ищет компанию (2+)",
+};
+
 export const useAds = () => {
-  const ads = useState<any[]>("real-ads", () => []);
+  const ads = useState<AdItem[]>("real-ads", () => []);
   const loading = useState<boolean>("ads-loading", () => false);
 
   const getDb = () => {
@@ -52,12 +78,15 @@ export const useAds = () => {
         const data = doc.data();
         return {
           id: doc.id,
-          name: data.name,
-          age: data.age,
-          city: data.city,
-          category: data.category,
-          title: data.title,
-          description: data.description,
+          name: String(data.name || ""),
+          age: Number(data.age || 0),
+          gender: String(data.gender || ""),
+          lookingFor: String(data.lookingFor || ""),
+          city: String(data.city || ""),
+          category: String(data.category || ""),
+          title: String(data.title || ""),
+          description: String(data.description || ""),
+          views: Number(data.views || 0),
           createdAt: data.createdAt
             ? dayjs(data.createdAt).fromNow()
             : "Недавно",

@@ -6,19 +6,25 @@ import {
   Clock,
   Share2,
   Check,
+  Eye,
 } from "lucide-vue-next";
 
 const route = useRoute();
 const { ads, loading, fetchAds } = useAds();
 const { isFavorite, toggleFavorite } = useFavorites();
 
-onMounted(() => {
-  if (!ads.value.length) fetchAds();
-});
-
 const ad = computed(() =>
   ads.value.find((item) => item.id === route.params.id),
 );
+
+onMounted(async () => {
+  if (!ads.value.length) await fetchAds();
+  const id = String(route.params.id || "");
+  if (id) {
+    $fetch("/api/views", { method: "POST", body: { id } }).catch(() => {});
+    if (ad.value) ad.value.views = (ad.value.views || 0) + 1;
+  }
+});
 
 const copied = ref(false);
 const copyLink = async () => {
@@ -47,15 +53,32 @@ const copyLink = async () => {
         <div class="flex items-start justify-between gap-4">
           <div class="flex items-center gap-3.5">
             <div
-              class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg shrink-0">
+              class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shrink-0"
+              :class="
+                ad.gender === 'female'
+                  ? 'bg-rose-100 text-rose-700'
+                  : 'bg-indigo-100 text-indigo-700'
+              ">
               {{ ad.name[0]?.toUpperCase() }}
             </div>
             <div>
-              <div class="text-lg font-bold text-slate-900">
-                {{ ad.name }},
+              <div
+                class="text-lg font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+                <span>{{ ad.name }},</span>
                 <span class="text-slate-500 font-normal">{{ ad.age }}</span>
+                <span
+                  v-if="GENDER_LABELS[ad.gender]"
+                  class="text-xs font-medium px-2.5 py-0.5 rounded-full"
+                  :class="
+                    ad.gender === 'female'
+                      ? 'bg-rose-50 text-rose-600'
+                      : 'bg-sky-50 text-sky-700'
+                  ">
+                  {{ GENDER_LABELS[ad.gender] }}
+                </span>
               </div>
-              <div class="flex items-center gap-3 text-xs text-slate-500 mt-1">
+              <div
+                class="flex items-center gap-3 text-xs text-slate-500 mt-1 flex-wrap">
                 <span class="flex items-center gap-1">
                   <MapPin class="w-3.5 h-3.5" />
                   {{ ad.city }}
@@ -64,6 +87,10 @@ const copyLink = async () => {
                   <Clock class="w-3.5 h-3.5" />
                   {{ ad.createdAt }}
                 </span>
+                <span class="flex items-center gap-1">
+                  <Eye class="w-3.5 h-3.5" />
+                  {{ ad.views || 0 }}
+                </span>
               </div>
             </div>
           </div>
@@ -71,18 +98,18 @@ const copyLink = async () => {
           <div class="flex items-center gap-1.5">
             <button
               type="button"
-              @click="copyLink"
               class="p-2.5 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition"
-              title="Скопировать ссылку">
+              title="Скопировать ссылку"
+              @click="copyLink">
               <Check v-if="copied" class="w-4 h-4 text-emerald-600" />
               <Share2 v-else class="w-4 h-4" />
             </button>
 
             <button
               type="button"
-              @click="toggleFavorite(ad.id)"
               class="p-2.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition"
-              title="В избранное">
+              title="В избранное"
+              @click="toggleFavorite(ad.id)">
               <Heart
                 class="w-4 h-4"
                 :class="
@@ -93,10 +120,18 @@ const copyLink = async () => {
         </div>
 
         <div class="space-y-3">
-          <span
-            class="inline-block px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
-            {{ ad.category }}
-          </span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span
+              class="inline-block px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700">
+              {{ ad.category }}
+            </span>
+            <span
+              v-if="LOOKING_FOR_LABELS[ad.lookingFor]"
+              class="inline-block px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
+              {{ LOOKING_FOR_LABELS[ad.lookingFor] }}
+            </span>
+          </div>
+
           <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
             {{ ad.title }}
           </h1>

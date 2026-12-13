@@ -1,10 +1,12 @@
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const db = useAdminDb();
+  const config = useRuntimeConfig();
 
   const adId = String(body.adId || "");
   const senderEmail = String(body.email || "").trim();
   const text = String(body.text || "").trim();
+  const sendCopy = Boolean(body.sendCopy);
 
   if (!adId || !senderEmail.includes("@") || text.length < 5) {
     throw createError({
@@ -41,6 +43,24 @@ export default defineEventHandler(async (event) => {
       </div>
     `,
   });
+
+  if (sendCopy) {
+    const adUrl = `${config.public.siteUrl}/ad/${adId}`;
+    await sendMail({
+      to: senderEmail,
+      subject: `Копия твоего отклика на «${ad.title}» — Join Me`,
+      html: `
+        <div style="font-family: sans-serif; line-height: 1.5; color: #1e293b;">
+          <h3>Ты отправил отклик на Join Me</h3>
+          <p>Объявление: <a href="${adUrl}" style="color: #4f46e5;"><b>«${ad.title}»</b></a> (автор: ${ad.name})</p>
+          <blockquote style="background: #f8fafc; border-left: 4px solid #64748b; padding: 12px 16px; margin: 16px 0;">
+            ${text.replace(/\n/g, "<br>")}
+          </blockquote>
+          <p style="font-size: 13px; color: #64748b;">Если автор ответит, письмо придёт прямо на этот адрес.</p>
+        </div>
+      `,
+    });
+  }
 
   return { ok: true };
 });

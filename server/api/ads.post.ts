@@ -7,6 +7,8 @@ export default defineEventHandler(async (event) => {
 
   const name = String(body.name || "").trim();
   const age = Number(body.age);
+  const gender = String(body.gender || "any").trim();
+  const lookingFor = String(body.lookingFor || "any").trim();
   const city = String(body.city || "").trim();
   const category = String(body.category || "").trim();
   const title = String(body.title || "").trim();
@@ -27,10 +29,13 @@ export default defineEventHandler(async (event) => {
   const adRef = await db.collection("ads").add({
     name,
     age,
+    gender,
+    lookingFor,
     city,
     category,
     title,
     description,
+    views: 0,
     createdAt: Date.now(),
   });
 
