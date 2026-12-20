@@ -33,9 +33,9 @@ const yearLabel =
           <img
             src="/img/logo_dev_2d_transp.png"
             alt="GhostKato"
-            class="w-6 h-6 object-contain drop-shadow-[0_1px_2px_rgba(15,23,42,0.55)] group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200" />
+            class="w-[26px] h-[26px] object-contain drop-shadow-[0_1px_2px_rgba(15,23,42,0.55)] group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.85)] transition-all duration-200" />
           <span
-            class="text-xs text-slate-500 group-hover:text-slate-800 transition-colors">
+            class="text-sm text-slate-500 group-hover:text-slate-800 transition-colors">
             Developed by
             <strong class="font-semibold text-slate-800">GhostKato</strong>
             &copy; {{ yearLabel }}
